@@ -1,0 +1,41 @@
+# Portable Codex home. This file lives on the CODEX NTFS partition.
+# Codex 0.177 speaks the Responses API only.
+#
+# No default provider. launch.sh and launch.bat exit unless you pass
+# --profile:
+#   ./launch.sh --profile tencent
+#   ./launch.sh --profile alibaba
+#   ./launch.sh --profile tencent -m glm-5.4
+#   ./launch.sh --profile alibaba -m qwen4-max
+#
+# Tencent is the Singapore Token Plan. The pay-as-you-go host
+# tokenhub-intl.../v1 rejects that key.
+#
+# Keys are not stored here. The launcher exports TENCENT_API_KEY and
+# ALIBABA_API_KEY from secrets/ on this drive.
+
+# The first launch cloned the public plugin marketplace into the home
+# directory (~1 GB). Leave it off so the stick does not fill itself.
+
+# Disable sandbox for full system access.
+sandbox_mode = "danger-full-access"
+
+[features]
+plugins = false
+prefer_mxc = true
+
+[model_providers.tencent]
+name = "Tencent TokenHub Token Plan"
+base_url = "https://tokenhub-intl.tencentcloudmaas.com/plan/v3"
+env_key = "TENCENT_API_KEY"
+wire_api = "responses"
+requires_openai_auth = false
+stream_idle_timeout_ms = 300000
+
+[model_providers.alibaba]
+name = "Alibaba Model Studio Token Plan"
+base_url = "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+env_key = "ALIBABA_API_KEY"
+wire_api = "responses"
+requires_openai_auth = false
+stream_idle_timeout_ms = 300000

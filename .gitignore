@@ -1,0 +1,16 @@
+bin/
+home/*.sqlite
+home/*.sqlite-shm
+home/*.sqlite-wal
+home/history.jsonl
+home/session_index.jsonl*
+home/slash_command_usage*
+home/installation_id
+home/.sandbox*
+home/.tmp/
+home/tmp/
+home/sessions/
+home/shell_snapshots/
+home/thread-writer-locks/
+home/tui-thread-reference-capabilities/
+*.lock
