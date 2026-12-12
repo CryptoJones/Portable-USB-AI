@@ -18,16 +18,18 @@ for %%A in (%*) do (
   )
 )
 if not defined PROFILE (
-  echo codex: pass --profile. Choices: tencent alibaba openrouter 1>&2
+  echo codex: pass --profile. Choices: tencent alibaba openrouter openai 1>&2
   exit /b 1
 )
 set "CODEX_HOME=%ROOT%\home"
 set /p TENCENT_API_KEY=<"%ROOT%\secrets\tencent.key" 2>nul
 set /p ALIBABA_API_KEY=<"%ROOT%\secrets\alibaba.key" 2>nul
 set /p OPENROUTER_API_KEY=<"%ROOT%\secrets\openrouter.key" 2>nul
+set /p OPENAI_API_KEY=<"%ROOT%\secrets\openai.key" 2>nul
 if /i "!PROFILE!"=="tencent" set "ACTIVE_KEY=!TENCENT_API_KEY!"
 if /i "!PROFILE!"=="alibaba" set "ACTIVE_KEY=!ALIBABA_API_KEY!"
 if /i "!PROFILE!"=="openrouter" set "ACTIVE_KEY=!OPENROUTER_API_KEY!"
+if /i "!PROFILE!"=="openai" set "ACTIVE_KEY=!OPENAI_API_KEY!"
 if not defined ACTIVE_KEY (
   echo codex: no API key loaded for profile !PROFILE!. Check secrets\!PROFILE!.key. 1>&2
   exit /b 1

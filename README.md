@@ -1,7 +1,7 @@
 # Portable USB AI
 
 Portable Codex setup for a USB drive (Windows / Linux / macOS), with Tencent
-TokenHub, Alibaba Model Studio, and OpenRouter profiles.
+TokenHub, Alibaba Model Studio, OpenRouter, and OpenAI profiles.
 
 ## Setup
 
@@ -12,15 +12,27 @@ TokenHub, Alibaba Model Studio, and OpenRouter profiles.
    The scripts fetch the official `openai/codex` GitHub release packages,
    verify SHA256 checksums, and install into `bin/` (gitignored).
 2. The setup scripts prompt for your API keys (input hidden) and save them
-   to `secrets/tencent.key`, `secrets/alibaba.key`, and `secrets/openrouter.key`
+   to `secrets/tencent.key`, `secrets/alibaba.key`, `secrets/openrouter.key`, and `secrets/openai.key`
    on this drive only.
-   Press Enter to skip and edit those files later. The committed files are
+   Press Enter to skip any provider you do not use; edit its key file later. The committed files are
    placeholders, and the launchers refuse to start on a placeholder key.
    Never commit real keys.
 3. Launch with a profile:
    - Windows: `launch.bat --profile tencent`
    - Linux/macOS: `./launch.sh --profile alibaba`
    - OpenRouter: `--profile openrouter` (default model `anthropic/claude-sonnet-4.5`)
+   - OpenAI: `--profile openai` (default model `gpt-6.2-sol`)
+
+## Models
+
+Each profile has a catalog (`home/<profile>.model_catalog.json`) that feeds
+the in-app `/model` picker. Pick a model at launch with `-m <slug>`:
+
+    launch.bat --profile openrouter -m anthropic/claude-opus-4.5
+    ./launch.sh --profile openai -m gpt-6.2-astra
+
+Any slug your provider serves works with `-m`, even if it is not in the
+catalog; add catalog entries to make models appear in `/model`.
 
 ## Layout
 

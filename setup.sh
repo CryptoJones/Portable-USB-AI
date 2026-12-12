@@ -7,14 +7,14 @@ VERSION=${1:-$(tr -d '\r\n' < "$ROOT/VERSION")}
 
 setup_keys() {
   mkdir -p "$ROOT/secrets"
-  for provider in tencent alibaba openrouter; do
+  for provider in tencent alibaba openrouter openai; do
     keyfile="$ROOT/secrets/$provider.key"
     current=""
     if [ -f "$keyfile" ]; then current=$(tr -d '\r\n' < "$keyfile"); fi
     case "$current" in
       ""|YOUR_*)
         entered=""
-        printf 'Paste your %s API key (input hidden, Enter to skip): ' "$provider"
+        printf "Paste your %s API key (input hidden). Press Enter to skip if you don't use this provider: " "$provider"
         if [ -t 0 ]; then
           read -r -s entered || entered=""
           echo

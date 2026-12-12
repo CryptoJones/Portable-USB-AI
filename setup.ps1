@@ -13,7 +13,7 @@ function Set-ApiKeys {
     $secretsDir = Join-Path $Root 'secrets'
     New-Item -ItemType Directory -Force -Path $secretsDir | Out-Null
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    foreach ($provider in 'tencent','alibaba','openrouter') {
+    foreach ($provider in 'tencent','alibaba','openrouter','openai') {
         $keyFile = Join-Path $secretsDir "$provider.key"
         $current = ''
         if (Test-Path $keyFile) { $current = (Get-Content -Raw $keyFile).Trim() }
@@ -21,7 +21,7 @@ function Set-ApiKeys {
             Write-Host "$provider key already configured."
             continue
         }
-        $prompt = "Paste your $provider API key (input hidden, Enter to skip)"
+        $prompt = "Paste your $provider API key (input hidden). Press Enter to skip if you don't use this provider"
         $val = ''
         try {
             if ([Console]::IsInputRedirected) {

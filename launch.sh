@@ -34,7 +34,7 @@ if [ "$has_profile" -ne 1 ] || [ -z "$profile" ]; then
     name=$(basename "$f" .config.toml)
     profiles="${profiles:+$profiles }$name"
   done
-  echo "codex: pass --profile. Choices: ${profiles:-tencent alibaba openrouter}" >&2
+  echo "codex: pass --profile. Choices: ${profiles:-tencent alibaba openrouter openai}" >&2
   exit 1
 fi
 
@@ -74,6 +74,7 @@ load_key() {
 load_key "$ROOT/secrets/tencent.key" TENCENT_API_KEY tencent/api-key
 load_key "$ROOT/secrets/alibaba.key" ALIBABA_API_KEY alibaba-cloud/api-key
 load_key "$ROOT/secrets/openrouter.key" OPENROUTER_API_KEY openrouter/api-key
+load_key "$ROOT/secrets/openai.key" OPENAI_API_KEY openai/api-key
 export CODEX_HOME="$ROOT/home"
 
 active_var="$(printf '%s' "$profile" | tr '[:lower:]' '[:upper:]')_API_KEY"
