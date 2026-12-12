@@ -24,6 +24,16 @@ if not defined PROFILE (
 set "CODEX_HOME=%ROOT%\home"
 set /p TENCENT_API_KEY=<"%ROOT%\secrets\tencent.key"
 set /p ALIBABA_API_KEY=<"%ROOT%\secrets\alibaba.key"
+if /i "!PROFILE!"=="tencent" set "ACTIVE_KEY=!TENCENT_API_KEY!"
+if /i "!PROFILE!"=="alibaba" set "ACTIVE_KEY=!ALIBABA_API_KEY!"
+if not defined ACTIVE_KEY (
+  echo codex: no API key loaded for profile !PROFILE!. Check secrets\!PROFILE!.key. 1>&2
+  exit /b 1
+)
+echo !ACTIVE_KEY! | findstr /b /c:"YOUR_" >nul && (
+  echo codex: secrets\!PROFILE!.key still holds the placeholder. Run setup.ps1 or edit it. 1>&2
+  exit /b 1
+)
 set "CATALOG_ARG="
 set "CATALOG=%CODEX_HOME%\%PROFILE%.model_catalog.json"
 if not exist "%CATALOG%" set "CATALOG=%CODEX_HOME%\model_catalog.json"

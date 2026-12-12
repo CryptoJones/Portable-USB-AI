@@ -75,6 +75,12 @@ load_key "$ROOT/secrets/tencent.key" TENCENT_API_KEY tencent/api-key
 load_key "$ROOT/secrets/alibaba.key" ALIBABA_API_KEY alibaba-cloud/api-key
 export CODEX_HOME="$ROOT/home"
 
+active_var="$(printf '%s' "$profile" | tr '[:lower:]' '[:upper:]')_API_KEY"
+active_val=$(printenv "$active_var" || true)
+case "$active_val" in
+  YOUR_*) echo "codex: secrets/$profile.key still holds the placeholder. Run ./setup.sh or edit it." >&2; exit 1 ;;
+esac
+
 run="$src"
 bwrap_dir="$ROOT/bin/$plat"
 if ! "$src" --version >/dev/null 2>&1; then

@@ -1,9 +1,37 @@
 #!/usr/bin/env bash
-# Download the pinned Codex release into bin/<platform>/.
+# Download the pinned Codex release into bin/<platform>/ and configure API keys.
 set -euo pipefail
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 VERSION=${1:-$(tr -d '\r\n' < "$ROOT/VERSION")}
+
+setup_keys() {
+  mkdir -p "$ROOT/secrets"
+  for provider in tencent alibaba; do
+    keyfile="$ROOT/secrets/$provider.key"
+    current=""
+    if [ -f "$keyfile" ]; then current=$(tr -d '\r\n' < "$keyfile"); fi
+    case "$current" in
+      ""|YOUR_*)
+        entered=""
+        printf 'Paste your %s API key (input hidden, Enter to skip): ' "$provider"
+        if [ -t 0 ]; then
+          read -r -s entered || entered=""
+          echo
+        else
+          read -r entered || entered=""
+        fi
+        if [ -n "$entered" ]; then
+          printf '%s\n' "$entered" > "$keyfile"
+          echo "Saved $provider key to secrets/$provider.key"
+        else
+          echo "setup: skipped $provider - edit secrets/$provider.key before launching." >&2
+        fi
+        ;;
+      *) echo "$provider key already configured." ;;
+    esac
+  done
+}
 
 os=$(uname -s); arch=$(uname -m)
 case "$os:$arch" in
@@ -17,6 +45,7 @@ esac
 dest="$ROOT/bin/$plat"
 if [ -x "$dest/codex" ]; then
   echo "Codex already installed at $dest (delete it to reinstall)."
+  setup_keys
   exit 0
 fi
 
@@ -66,3 +95,4 @@ if [ -n "$bwrap_arch" ]; then
 fi
 
 echo "Installed Codex $VERSION to $dest"
+setup_keys

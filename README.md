@@ -11,8 +11,10 @@ TokenHub and Alibaba Model Studio profiles.
 
    The scripts fetch the official `openai/codex` GitHub release packages,
    verify SHA256 checksums, and install into `bin/` (gitignored).
-2. Put your real API keys, one line each, in `secrets/tencent.key` and
-   `secrets/alibaba.key`. The committed files are placeholders only.
+2. The setup scripts prompt for your API keys (input hidden) and save them
+   to `secrets/tencent.key` and `secrets/alibaba.key` on this drive only.
+   Press Enter to skip and edit those files later. The committed files are
+   placeholders, and the launchers refuse to start on a placeholder key.
    Never commit real keys.
 3. Launch with a profile:
    - Windows: `launch.bat --profile tencent`

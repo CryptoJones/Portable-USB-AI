@@ -8,6 +8,41 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
+function Set-ApiKeys {
+    param([string]$Root)
+    $secretsDir = Join-Path $Root 'secrets'
+    New-Item -ItemType Directory -Force -Path $secretsDir | Out-Null
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    foreach ($provider in 'tencent','alibaba') {
+        $keyFile = Join-Path $secretsDir "$provider.key"
+        $current = ''
+        if (Test-Path $keyFile) { $current = (Get-Content -Raw $keyFile).Trim() }
+        if ($current -and $current -notlike 'YOUR_*') {
+            Write-Host "$provider key already configured."
+            continue
+        }
+        $prompt = "Paste your $provider API key (input hidden, Enter to skip)"
+        $val = ''
+        try {
+            if ([Console]::IsInputRedirected) {
+                $val = (Read-Host $prompt)
+            } else {
+                $sec = Read-Host $prompt -AsSecureString
+                $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)
+                try { $val = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr) }
+                finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
+            }
+        } catch { $val = '' }
+        $val = $val.Trim()
+        if ($val) {
+            [IO.File]::WriteAllText($keyFile, $val + "`n", $utf8NoBom)
+            Write-Host "Saved $provider key to secrets\$provider.key"
+        } else {
+            Write-Warning "Skipped $provider - edit secrets\$provider.key before launching."
+        }
+    }
+}
+
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 if (-not $Version) { $Version = (Get-Content -Raw (Join-Path $root 'VERSION')).Trim() }
 switch ($env:PROCESSOR_ARCHITECTURE) {
@@ -19,6 +54,7 @@ $asset = "codex-package-$target.tar.gz"
 $dest = Join-Path $root "bin\$plat"
 if (Test-Path (Join-Path $dest 'codex.exe')) {
     Write-Host "Codex already installed at $dest (delete it to reinstall)."
+    Set-ApiKeys -Root $root
     exit 0
 }
 $work = Join-Path $env:TEMP ("codex-setup-" + [guid]::NewGuid().ToString('N'))
@@ -58,6 +94,7 @@ try {
     New-Item -ItemType Directory -Force -Path $dest | Out-Null
     Get-ChildItem -LiteralPath $stage | Copy-Item -Destination $dest -Recurse -Force
     Write-Host "Installed Codex $Version to $dest"
+    Set-ApiKeys -Root $root
 } finally {
     Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue
 }
