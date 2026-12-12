@@ -7,12 +7,13 @@
 #   ./launch.sh --profile alibaba
 #   ./launch.sh --profile tencent -m glm-5.4
 #   ./launch.sh --profile alibaba -m qwen4-max
+#   ./launch.sh --profile openrouter -m anthropic/claude-sonnet-4.5
 #
 # Tencent is the Singapore Token Plan. The pay-as-you-go host
 # tokenhub-intl.../v1 rejects that key.
 #
 # Keys are not stored here. The launcher exports TENCENT_API_KEY and
-# ALIBABA_API_KEY from secrets/ on this drive.
+# ALIBABA_API_KEY, and OPENROUTER_API_KEY from secrets/ on this drive.
 
 # The first launch cloned the public plugin marketplace into the home
 # directory (~1 GB). Leave it off so the stick does not fill itself.
@@ -36,6 +37,14 @@ stream_idle_timeout_ms = 300000
 name = "Alibaba Model Studio Token Plan"
 base_url = "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
 env_key = "ALIBABA_API_KEY"
+wire_api = "responses"
+requires_openai_auth = false
+stream_idle_timeout_ms = 300000
+
+[model_providers.openrouter]
+name = "OpenRouter"
+base_url = "https://openrouter.ai/api/v1"
+env_key = "OPENROUTER_API_KEY"
 wire_api = "responses"
 requires_openai_auth = false
 stream_idle_timeout_ms = 300000

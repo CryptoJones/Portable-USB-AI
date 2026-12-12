@@ -7,7 +7,7 @@ VERSION=${1:-$(tr -d '\r\n' < "$ROOT/VERSION")}
 
 setup_keys() {
   mkdir -p "$ROOT/secrets"
-  for provider in tencent alibaba; do
+  for provider in tencent alibaba openrouter; do
     keyfile="$ROOT/secrets/$provider.key"
     current=""
     if [ -f "$keyfile" ]; then current=$(tr -d '\r\n' < "$keyfile"); fi

@@ -13,7 +13,7 @@ function Set-ApiKeys {
     $secretsDir = Join-Path $Root 'secrets'
     New-Item -ItemType Directory -Force -Path $secretsDir | Out-Null
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    foreach ($provider in 'tencent','alibaba') {
+    foreach ($provider in 'tencent','alibaba','openrouter') {
         $keyFile = Join-Path $secretsDir "$provider.key"
         $current = ''
         if (Test-Path $keyFile) { $current = (Get-Content -Raw $keyFile).Trim() }
