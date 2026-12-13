@@ -1,5 +1,5 @@
 model = "gpt-6.2-sol"
-model_provider = "openai"
+model_provider = "openai-api"
 model_reasoning_effort = "medium"
 
 [tui]
