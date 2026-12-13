@@ -14,9 +14,11 @@ TokenHub, Alibaba Model Studio, OpenRouter, and OpenAI profiles.
 2. The setup scripts prompt for your API keys (input hidden) and save them
    to `secrets/tencent.key`, `secrets/alibaba.key`, `secrets/openrouter.key`, and `secrets/openai.key`
    on this drive only.
-   Press Enter to skip any provider you do not use; edit its key file later. The committed files are
-   placeholders, and the launchers refuse to start on a placeholder key.
-   Never commit real keys.
+   Press Enter to skip any provider you do not use; edit its key file later. Skipping one
+   provider does not block the others. Tencent, Alibaba, and OpenRouter do not sign in to
+   OpenAI. The committed files are placeholders, and the launchers refuse to start on a
+   placeholder key for the profile you selected. Never commit real keys. Setup never runs
+   `codex login`.
 3. Launch with a profile:
    - Windows: `launch.bat --profile tencent`
    - Linux/macOS: `./launch.sh --profile alibaba`

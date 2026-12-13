@@ -22,10 +22,23 @@ if not defined PROFILE (
   exit /b 1
 )
 set "CODEX_HOME=%ROOT%\home"
-set /p TENCENT_API_KEY=<"%ROOT%\secrets\tencent.key" 2>nul
-set /p ALIBABA_API_KEY=<"%ROOT%\secrets\alibaba.key" 2>nul
-set /p OPENROUTER_API_KEY=<"%ROOT%\secrets\openrouter.key" 2>nul
-set /p OPENAI_API_KEY=<"%ROOT%\secrets\openai.key" 2>nul
+set "TENCENT_API_KEY="
+set "ALIBABA_API_KEY="
+set "OPENROUTER_API_KEY="
+set "OPENAI_API_KEY="
+set "OPENAI_BASE_URL="
+if /i not "!PROFILE!"=="tencent" if /i not "!PROFILE!"=="alibaba" if /i not "!PROFILE!"=="openrouter" if /i not "!PROFILE!"=="openai" (
+  echo codex: unknown profile !PROFILE!. Choices: tencent alibaba openrouter openai 1>&2
+  exit /b 1
+)
+if /i "!PROFILE!"=="tencent" if not exist "%ROOT%\secrets\tencent.key" goto :missing_key
+if /i "!PROFILE!"=="alibaba" if not exist "%ROOT%\secrets\alibaba.key" goto :missing_key
+if /i "!PROFILE!"=="openrouter" if not exist "%ROOT%\secrets\openrouter.key" goto :missing_key
+if /i "!PROFILE!"=="openai" if not exist "%ROOT%\secrets\openai.key" goto :missing_key
+if /i "!PROFILE!"=="tencent" set /p TENCENT_API_KEY=<"%ROOT%\secrets\tencent.key"
+if /i "!PROFILE!"=="alibaba" set /p ALIBABA_API_KEY=<"%ROOT%\secrets\alibaba.key"
+if /i "!PROFILE!"=="openrouter" set /p OPENROUTER_API_KEY=<"%ROOT%\secrets\openrouter.key"
+if /i "!PROFILE!"=="openai" set /p OPENAI_API_KEY=<"%ROOT%\secrets\openai.key"
 if /i "!PROFILE!"=="tencent" set "ACTIVE_KEY=!TENCENT_API_KEY!"
 if /i "!PROFILE!"=="alibaba" set "ACTIVE_KEY=!ALIBABA_API_KEY!"
 if /i "!PROFILE!"=="openrouter" set "ACTIVE_KEY=!OPENROUTER_API_KEY!"
@@ -68,4 +81,8 @@ exit /b %errorlevel%
 
 :stage_failed
 echo codex: could not stage binaries into !TMPBIN! - close other Codex sessions or delete that folder and retry. 1>&2
+exit /b 1
+
+:missing_key
+echo codex: no API key loaded for profile !PROFILE!. Check secrets\!PROFILE!.key. 1>&2
 exit /b 1

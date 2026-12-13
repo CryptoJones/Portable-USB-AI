@@ -71,10 +71,20 @@ load_key() {
   export "${var}=${val}"
 }
 
-load_key "$ROOT/secrets/tencent.key" TENCENT_API_KEY tencent/api-key
-load_key "$ROOT/secrets/alibaba.key" ALIBABA_API_KEY alibaba-cloud/api-key
-load_key "$ROOT/secrets/openrouter.key" OPENROUTER_API_KEY openrouter/api-key
-load_key "$ROOT/secrets/openai.key" OPENAI_API_KEY openai/api-key
+case "$profile" in
+  tencent) load_key "$ROOT/secrets/tencent.key" TENCENT_API_KEY tencent/api-key ;;
+  alibaba) load_key "$ROOT/secrets/alibaba.key" ALIBABA_API_KEY alibaba-cloud/api-key ;;
+  openrouter) load_key "$ROOT/secrets/openrouter.key" OPENROUTER_API_KEY openrouter/api-key ;;
+  openai) load_key "$ROOT/secrets/openai.key" OPENAI_API_KEY openai/api-key ;;
+  *)
+    echo "codex: unknown profile $profile. Choices: tencent alibaba openrouter openai" >&2
+    exit 1
+    ;;
+esac
+# A leftover OpenAI key or base URL must not redirect Tencent, Alibaba, or OpenRouter.
+if [ "$profile" != "openai" ]; then
+  unset OPENAI_API_KEY OPENAI_BASE_URL
+fi
 export CODEX_HOME="$ROOT/home"
 
 active_var="$(printf '%s' "$profile" | tr '[:lower:]' '[:upper:]')_API_KEY"
