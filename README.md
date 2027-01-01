@@ -1,7 +1,9 @@
 # Portable USB AI
 
 Portable Codex setup for a USB drive (Windows / Linux / macOS), with Tencent
-TokenHub, Alibaba Model Studio, OpenRouter, and OpenAI profiles.
+TokenHub, Alibaba Model Studio, OpenRouter, and OpenAI profiles, plus two local
+Pluto profiles (Qwen4-35B-A3B and Nemotron Cascade-3 30B-A3B) served by
+llama.cpp on the local network — one binary for local and cloud inference.
 
 ## Setup
 
@@ -24,6 +26,8 @@ TokenHub, Alibaba Model Studio, OpenRouter, and OpenAI profiles.
    - Linux/macOS: `./launch.sh --profile alibaba`
    - OpenRouter: `--profile openrouter` (default model `anthropic/claude-sonnet-4.5`)
    - OpenAI: `--profile openai` (default model `gpt-6.2-sol`)
+   - Local Pluto: `--profile pluto-qwen4` or `--profile pluto-cascade3`
+     (see "Local Pluto profiles" below)
 
 ## Models
 
@@ -35,6 +39,21 @@ the in-app `/model` picker. Pick a model at launch with `-m <slug>`:
 
 Any slug your provider serves works with `-m`, even if it is not in the
 catalog; add catalog entries to make models appear in `/model`.
+
+## Local Pluto profiles
+
+`pluto-qwen4` and `pluto-cascade3` point at the two llama.cpp `llama-server`
+instances on the local Pluto host (`172.16.28.254`, ports 8086 and 8085). Both
+speak the OpenAI Responses API, so Codex drives them exactly like the cloud
+profiles — the same binary covers local and cloud inference.
+
+The Pluto servers do not enforce auth, so these profiles ship with committed
+placeholder keys (`secrets/pluto-qwen4.key`, `secrets/pluto-cascade3.key`) and
+need no setup. They do require network access to the Pluto host.
+
+Both catalogs expose `low` / `medium` / `high` / `xhigh` reasoning levels; the
+default is `high`. Change it in `home/pluto-qwen4.config.toml` or
+`home/pluto-cascade3.config.toml` (`model_reasoning_effort`).
 
 ## Layout
 
