@@ -21,6 +21,11 @@
 
 # Disable sandbox for full system access.
 sandbox_mode = "danger-full-access"
+# Never prompt for approval. `codex exec` rejects on-request approvals non-interactively,
+# and this mirrors the --dangerously-skip-permissions behavior of the Claude Code launchers.
+approval_policy = "never"
+# Silence the "Under-development features enabled: prefer_mxc" notice on every run.
+suppress_unstable_features_warning = true
 
 [features]
 plugins = false
@@ -57,3 +62,26 @@ env_key = "OPENAI_API_KEY"
 wire_api = "responses"
 requires_openai_auth = false
 stream_idle_timeout_ms = 300000
+
+
+[model_providers.pluto-qwen4]
+name = "Pluto Qwen4-35B-A3B"
+base_url = "http://172.16.28.254:8086/v1"
+env_key = "PLUTO_API_KEY"
+wire_api = "responses"
+requires_openai_auth = false
+stream_idle_timeout_ms = 600000
+
+[model_providers.pluto-cascade3]
+name = "Pluto Nemotron Cascade-3 30B A3B"
+base_url = "http://172.16.28.254:8085/v1"
+env_key = "PLUTO_CASCADE3_API_KEY"
+wire_api = "responses"
+requires_openai_auth = false
+stream_idle_timeout_ms = 600000
+
+[windows]
+sandbox = "unelevated"
+
+
+

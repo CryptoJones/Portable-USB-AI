@@ -1,0 +1,6 @@
+model = "qwen4-35b-a3b-ud-q4-k-xl"
+model_provider = "pluto-qwen4"
+model_reasoning_effort = "high"
+
+[tui]
+screen_reader_detection_done = true

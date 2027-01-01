@@ -34,7 +34,7 @@ if [ "$has_profile" -ne 1 ] || [ -z "$profile" ]; then
     name=$(basename "$f" .config.toml)
     profiles="${profiles:+$profiles }$name"
   done
-  echo "codex: pass --profile. Choices: ${profiles:-tencent alibaba openrouter openai}" >&2
+  echo "codex: pass --profile. Choices: ${profiles:-tencent alibaba openrouter openai pluto-qwen4 pluto-cascade3}" >&2
   exit 1
 fi
 
@@ -76,8 +76,10 @@ case "$profile" in
   alibaba) load_key "$ROOT/secrets/alibaba.key" ALIBABA_API_KEY alibaba-cloud/api-key ;;
   openrouter) load_key "$ROOT/secrets/openrouter.key" OPENROUTER_API_KEY openrouter/api-key ;;
   openai) load_key "$ROOT/secrets/openai.key" OPENAI_API_KEY openai/api-key ;;
+  pluto-qwen4) load_key "$ROOT/secrets/pluto-qwen4.key" PLUTO_API_KEY pluto-qwen4/api-key ;;
+  pluto-cascade3) load_key "$ROOT/secrets/pluto-cascade3.key" PLUTO_CASCADE3_API_KEY pluto-cascade3/api-key ;;
   *)
-    echo "codex: unknown profile $profile. Choices: tencent alibaba openrouter openai" >&2
+    echo "codex: unknown profile $profile. Choices: tencent alibaba openrouter openai pluto-qwen4 pluto-cascade3" >&2
     exit 1
     ;;
 esac
@@ -123,3 +125,4 @@ if [ -n "$catalog" ]; then
 fi
 
 exec "$run" "$@"
+

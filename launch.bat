@@ -18,7 +18,7 @@ for %%A in (%*) do (
   )
 )
 if not defined PROFILE (
-  echo codex: pass --profile. Choices: tencent alibaba openrouter openai 1>&2
+  echo codex: pass --profile. Choices: tencent alibaba openrouter openai pluto-qwen4 pluto-cascade3 1>&2
   exit /b 1
 )
 set "CODEX_HOME=%ROOT%\home"
@@ -27,22 +27,28 @@ set "ALIBABA_API_KEY="
 set "OPENROUTER_API_KEY="
 set "OPENAI_API_KEY="
 set "OPENAI_BASE_URL="
-if /i not "!PROFILE!"=="tencent" if /i not "!PROFILE!"=="alibaba" if /i not "!PROFILE!"=="openrouter" if /i not "!PROFILE!"=="openai" (
-  echo codex: unknown profile !PROFILE!. Choices: tencent alibaba openrouter openai 1>&2
+if /i not "!PROFILE!"=="tencent" if /i not "!PROFILE!"=="alibaba" if /i not "!PROFILE!"=="openrouter" if /i not "!PROFILE!"=="openai" if /i not "!PROFILE!"=="pluto-qwen4" if /i not "!PROFILE!"=="pluto-cascade3" (
+  echo codex: unknown profile !PROFILE!. Choices: tencent alibaba openrouter openai pluto-qwen4 pluto-cascade3 1>&2
   exit /b 1
 )
 if /i "!PROFILE!"=="tencent" if not exist "%ROOT%\secrets\tencent.key" goto :missing_key
 if /i "!PROFILE!"=="alibaba" if not exist "%ROOT%\secrets\alibaba.key" goto :missing_key
 if /i "!PROFILE!"=="openrouter" if not exist "%ROOT%\secrets\openrouter.key" goto :missing_key
 if /i "!PROFILE!"=="openai" if not exist "%ROOT%\secrets\openai.key" goto :missing_key
+if /i "!PROFILE!"=="pluto-qwen4" if not exist "%ROOT%\secrets\pluto-qwen4.key" goto :missing_key
+if /i "!PROFILE!"=="pluto-cascade3" if not exist "%ROOT%\secrets\pluto-cascade3.key" goto :missing_key
 if /i "!PROFILE!"=="tencent" set /p TENCENT_API_KEY=<"%ROOT%\secrets\tencent.key"
 if /i "!PROFILE!"=="alibaba" set /p ALIBABA_API_KEY=<"%ROOT%\secrets\alibaba.key"
 if /i "!PROFILE!"=="openrouter" set /p OPENROUTER_API_KEY=<"%ROOT%\secrets\openrouter.key"
 if /i "!PROFILE!"=="openai" set /p OPENAI_API_KEY=<"%ROOT%\secrets\openai.key"
+if /i "!PROFILE!"=="pluto-qwen4" set /p PLUTO_API_KEY=<"%ROOT%\secrets\pluto-qwen4.key"
+if /i "!PROFILE!"=="pluto-cascade3" set /p PLUTO_CASCADE3_API_KEY=<"%ROOT%\secrets\pluto-cascade3.key"
 if /i "!PROFILE!"=="tencent" set "ACTIVE_KEY=!TENCENT_API_KEY!"
 if /i "!PROFILE!"=="alibaba" set "ACTIVE_KEY=!ALIBABA_API_KEY!"
 if /i "!PROFILE!"=="openrouter" set "ACTIVE_KEY=!OPENROUTER_API_KEY!"
 if /i "!PROFILE!"=="openai" set "ACTIVE_KEY=!OPENAI_API_KEY!"
+if /i "!PROFILE!"=="pluto-qwen4" set "ACTIVE_KEY=!PLUTO_API_KEY!"
+if /i "!PROFILE!"=="pluto-cascade3" set "ACTIVE_KEY=!PLUTO_CASCADE3_API_KEY!"
 if not defined ACTIVE_KEY (
   echo codex: no API key loaded for profile !PROFILE!. Check secrets\!PROFILE!.key. 1>&2
   exit /b 1
@@ -86,3 +92,4 @@ exit /b 1
 :missing_key
 echo codex: no API key loaded for profile !PROFILE!. Check secrets\!PROFILE!.key. 1>&2
 exit /b 1
+
